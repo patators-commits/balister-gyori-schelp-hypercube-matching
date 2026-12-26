@@ -1,7 +1,7 @@
 {
-  "title": "Balister-Gyori-Schelp Zero-Sum Hypercube Matching Conjecture for 2 <= s <= 4 and Distinct Affine-Hyperplane Differences for All s >= 2",
+  "title": "Balister-Gyori-Schelp Zero-Sum Hypercube Matching Conjecture for Dimensions 2 <= s <= 4",
   "upload_type": "software",
-  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the Balister-Gyori-Schelp hypercube matching conjecture unconditionally for dimensions 2 <= s <= 4 (with arbitrary multiplicities) and for all dimensions s >= 2 whenever the 2^(s - 1) prescribed differences are pairwise distinct inside an affine hyperplane.</p>",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the Balister-Gyori-Schelp hypercube zero-sum matching conjecture unconditionally for dimensions 2 <= s <= 4 with arbitrary difference multiplicities.</p>",
   "creators": [
     {
       "name": "Voskresenskii, Aleksei",

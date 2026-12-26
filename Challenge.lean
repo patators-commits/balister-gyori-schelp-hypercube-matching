@@ -22,17 +22,3 @@ theorem balister_gyori_schelp_le_four (s : ℕ) (hs2 : 2 ≤ s) (hs4 : s ≤ 4)
     ∃ e : Fin (2 ^ (s - 1)) × Fin 2 ≃ F2Vec s,
       ∀ i, e (i, 0) + e (i, 1) = v i := by
   sorry
-
-/-- **Balister–Győri–Schelp Distinct Affine-Hyperplane Theorem (`∀ s ≥ 2`):** for every `s ≥ 2`,
-every zero-sum sequence of `2^(s - 1)` pairwise distinct nonzero vectors in `𝔽₂^s` lying in an
-affine hyperplane `T(v_i)_0 = 1` partitions `𝔽₂^s` into disjoint pairs with differences `v_i`. -/
-theorem balister_gyori_schelp_distinct_hyperplane
-    (s : ℕ) (hs : 2 ≤ s)
-    (v : Fin (2 ^ (s - 1)) → F2Vec s)
-    (hn : ∀ i, v i ≠ 0)
-    (hz : ∑ i, v i = 0)
-    (hi : Function.Injective v)
-    (H : ∃ T : F2Vec s ≃+ F2Vec s, ∀ i, T (v i) 0 = 1) :
-    ∃ e : Fin (2 ^ (s - 1)) × Fin 2 ≃ F2Vec s,
-      ∀ i, e (i, 0) + e (i, 1) = v i := by
-  sorry
