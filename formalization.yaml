@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balister-Gyori-Schelp Zero-Sum Hypercube Matching Conjecture for 2 <= s <= 4 and Distinct Affine-Hyperplane Differences for All s >= 2"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    proving two theorems on the Balister-Gyori-Schelp hypercube zero-sum matching conjecture
+    (Balister, Gyori, and Schelp, European J. Combin. 2011): (1) balister_gyori_schelp_le_four
+    establishes the full conjecture with arbitrary difference multiplicities in dimensions
+    2 <= s <= 4; and (2) balister_gyori_schelp_distinct_hyperplane establishes the conjecture
+    in every dimension s >= 2 whenever the 2^(s - 1) prescribed nonzero differences are pairwise
+    distinct and lie in an affine hyperplane of F2^s, via an explicit linear-feedback shift
+    bijection.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "11B75"]
+
+sources:
+  - title: "Coloring vertices and edges of a graph by nonempty subsets of a set"
+    authors:
+      - "Paul Balister"
+      - "Ervin Gyori"
+      - "Richard H. Schelp"
+    id: "https://doi.org/10.1016/j.ejc.2010.11.009"
+    type: "paper"
+    location: "European Journal of Combinatorics, Vol. 32, No. 4, pp. 533-537, 2011"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Proves the 2 <= s <= 4 multi-set zero-sum matching conjecture and the all-s >= 2 distinct affine-hyperplane theorem."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of balister_gyori_schelp_le_four and
+    balister_gyori_schelp_distinct_hyperplane using zero sorry, zero native_decide,
+    and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        GL(s, 2) normal-form reduction and kernel-verified bitmask matching for s <= 4 paired
+        with an explicit invertible linear-feedback operator on F2^n for all s >= 2.
+      cost:
+        wall_time: "31 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Combined GL(4, 2) subspace-frame classification with LFSR feedback bijectivity."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes F2Vec s := Fin s -> ZMod 2 and bijective pair partitions Fin (2^(s-1)) x Fin 2 ~= F2Vec s."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via Spec Prosecutor pass, 100% mutation kill rate, and 3-kernel lake comparator."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Balister-Gyori-Schelp hypercube zero-sum matching conjecture for 2 <= s <= 4"
+      lean: "balister_gyori_schelp_le_four"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof for all zero-sum tuples of 2^(s - 1) nonzero vectors in F2^s (2 <= s <= 4)."
+    - source: "Balister-Gyori-Schelp hypercube matching for distinct differences in an affine hyperplane (all s >= 2)"
+      lean: "balister_gyori_schelp_distinct_hyperplane"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof for all s >= 2 when v is injective and carried into an affine hyperplane T(v_i)_0 = 1."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."
